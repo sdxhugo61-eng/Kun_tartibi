@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kun Tartibi - Kundalik Rejalashtirish</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        nunito: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .task-item {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .checkbox-custom {
+            transition: all 0.2s ease;
+        }
+        
+        .checkbox-custom:checked {
+            background-color: #0d9488;
+            border-color: #0d9488;
+        }
+        
+        .day-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .day-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .toast {
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-nunito text-teal-900">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 bg-teal-600 rounded-2xl flex items-center justify-center shadow-lg">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-extrabold text-teal-900">Kun Tartibi</h1>
+            </div>
+            <p class="text-teal-700 text-lg">Kundalik vazifalaringizni rejalashtiring va natijalaringizni kuzating</p>
+        </header>
+
+        <!-- Progress Section -->
+        <div class="glass-card rounded-3xl p-6 mb-6 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-teal-900">Kunlik Progress</h2>
+                <span id="progressText" class="text-2xl font-extrabold text-teal-600">0%</span>
+            </div>
+            <div class="h-4 bg-teal-100 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-teal-400 to-teal-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="progressSubtext" class="text-teal-600 mt-3 text-center font-semibold">Hozircha vazifalar yo'q</p>
+        </div>
+
+        <!-- Days Selection -->
+        <div class="glass-card rounded-3xl p-6 mb-6 shadow-xl">
+            <h2 class="text-xl font-bold text-teal-900 mb-4">Kunni tanlang</h2>
+            <div class="flex flex-wrap justify-center gap-2" id="daysContainer">
+                <button class="day-btn px-4 py-2 rounded-xl font-bold bg-teal-100 text-teal-700 hover:bg-teal-600 hover:text-white" data-day="dushanba">Dushanba</button>
+                <button class="day-btn px-4 py-2 rounded-xl font-bold bg-teal-100 text-teal-700 hover:bg-teal-600 hover:text-white" data-day="seshanba">Seshanba</button>
+                <button class="day-btn px-4 py-2 rounded-xl font-bold bg-teal-100 text-teal-700 hover:bg-teal-600 hover:text-white" data-day="chorshanba">Chorshanba</button>
+                <button class="day-btn px-4 py-2 rounded-xl font-bold bg-teal-100 text-teal-700 hover:bg-teal-600 hover:text-white" data-day="payshanba">Payshanba</button>
+                <button class="day-btn px-4 py-2 rounded-xl font-bold bg-teal-100 text-teal-700 hover:bg-teal-600 hover:text-white" data-day="juma">Juma</button>
+                <button class="day-btn px-4 py-2 rounded-xl font-bold bg-teal-100 text-teal-700 hover:bg-teal-600 hover:text-white" data-day="shanba">Shanba</button>
+                <button class="day-btn px-4 py-2 rounded-xl font-bold bg-teal-100 text-teal-700 hover:bg-teal-600 hover:text-white" data-day="yakshanba">Yakshanba</button>
+            </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="glass-card rounded-3xl p-6 mb-6 shadow-xl">
+            <h2 class="text-xl font-bold text-teal-900 mb-4">Yangi vazifa qo'shish</h2>
+            <form id="taskForm" class="space-y-4">
+                <div class="grid md:grid-cols-3 gap-4">
+                    <input 
+                        type="text" 
+                        id="taskTitle" 
+                        placeholder="Vazifa nomi" 
+                        required
+                        class="px-4 py-3 rounded-xl border-2 border-teal-200 focus:border-teal-500 focus:outline-none bg-white/80 text-teal-900 placeholder-teal-400 transition-colors"
+                    >
+                    <input 
+                        type="time" 
+                        id="taskTime" 
+                        required
+                        class="px-4 py-3 rounded-xl border-2 border-teal-200 focus:border-teal-500 focus:outline-none bg-white/80 text-teal-900 transition-colors"
+                    >
+                    <button 
+                        type="submit" 
+                        class="px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 text-white font-bold rounded-xl hover:from-teal-600 hover:to-teal-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                    >
+                        + Qo'shish
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="glass-card rounded-3xl p-6 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-teal-900">Vazifalar ro'yxati</h2>
+                <span id="currentDay" class="text-lg font-semibold text-teal-600 capitalize">Dushanba</span>
+            </div>
+            
+            <div id="tasksList" class="space-y-3">
+                <!-- Tasks will be rendered here -->
+            </div>
+            
+            <div id="emptyState" class="text-center py-12 hidden">
+                <div class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-10 h-10 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                </div>
+                <p class="text-teal-600 font-semibold text-lg">Bu kun uchun vazifalar yo'q</p>
+                <p class="text-teal-500 text-sm mt-1">Yuqoridagi formadan vazifa qo'shing</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <script>
+        const days = ['dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba', 'yakshanba'];
+        let currentDay = 'dushanba';
+        let tasks = {};
+
+        // Initialize
+        function init() {
+            loadFromStorage();
+            setupEventListeners();
+            renderCurrentDay();
+            updateProgress();
+        }
+
+        // Load from LocalStorage
+        function loadFromStorage() {
+            const stored = localStorage.getItem('kunTartibi');
+            if (stored) {
+                tasks = JSON.parse(stored);
+            } else {
+                days.forEach(day => tasks[day] = []);
+            }
+        }
+
+        // Save to LocalStorage
+        function saveToStorage() {
+            localStorage.setItem('kunTartibi', JSON.stringify(tasks));
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Day selection
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentDay = btn.dataset.day;
+                    renderCurrentDay();
+                });
+            });
+
+            // Task form
+            document.getElementById('taskForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                addTask();
+            });
+        }
+
+        // Add Task
+        function addTask() {
+            const title = document.getElementById('taskTitle').value.trim();
+            const time = document.getElementById('taskTime').value;
+
+            if (!title || !time) return;
+
+            const task = {
+                id: Date.now(),
+                title,
+                time,
+                completed: false
+            };
+
+            tasks[currentDay].push(task);
+            tasks[currentDay].sort((a, b) => a.time.localeCompare(b.time));
+            
+            saveToStorage();
+            renderCurrentDay();
+            updateProgress();
+
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskTime').value = '';
+            
+            showToast('Vazifa muvaffaqiyatli qo\'shildi!', 'success');
+        }
+
+        // Toggle Task Completion
+        function toggleTask(taskId) {
+            const dayTasks = tasks[currentDay];
+            const task = dayTasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                saveToStorage();
+                renderCurrentDay();
+                updateProgress();
+                showToast(task.completed ? 'Vazifa bajarildi! ✅' : 'Vazifa bekor qilindi', task.completed ? 'success' : 'info');
+            }
+        }
+
+        // Delete Task
+        function deleteTask(taskId) {
+            tasks[currentDay] = tasks[currentDay].filter(t => t.id !== taskId);
+            saveToStorage();
+            renderCurrentDay();
+            updateProgress();
+            showToast('Vazifa o\'chirildi', 'error');
+        }
+
+        // Render Current Day
+        function renderCurrentDay() {
+            // Update day buttons
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                if (btn.dataset.day === currentDay) {
+                    btn.classList.remove('bg-teal-100', 'text-teal-700');
+                    btn.classList.add('bg-teal-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-teal-600', 'text-white');
+                    btn.classList.add('bg-teal-100', 'text-teal-700');
+                }
+            });
+
+            // Update current day display
+            document.getElementById('currentDay').textContent = getDayName(currentDay);
+
+            // Render tasks
+            const tasksList = document.getElementById('tasksList');
+            const emptyState = document.getElementById('emptyState');
+            const dayTasks = tasks[currentDay];
+
+            if (dayTasks.length === 0) {
+                tasksList.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tasksList.innerHTML = dayTasks.map(task => `
+                <div class="task-item flex items-center gap-4 p-4 bg-white/60 rounded-2xl hover:bg-white/80 transition-all ${task.completed ? 'bg-teal-50' : ''}">
+                    <input 
+                        type="checkbox" 
+                        ${task.completed ? 'checked' : ''}
+                        onchange="toggleTask(${task.id})"
+                        class="checkbox-custom w-6 h-6 rounded border-2 border-teal-300 cursor-pointer accent-teal-600"
+                    >
+                    <div class="flex-1">
+                        <p class="font-semibold ${task.completed ? 'line-through text-teal-400' : 'text-teal-900'}">${task.title}</p>
+                        <p class="text-sm text-teal-500">${task.time}</p>
+                    </div>
+                    <button 
+                        onclick="deleteTask(${task.id})"
+                        class="p-2 text-teal-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Update Progress
+        function updateProgress() {
+            const dayTasks = tasks[currentDay];
+            const total = dayTasks.length;
+            const completed = dayTasks.filter(t => t.completed).length;
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = percentage + '%';
+
+            const subtext = document.getElementById('progressSubtext');
+            if (total === 0) {
+                subtext.textContent = 'Bu kun uchun vazifalar yo\'q';
+            } else if (percentage === 100) {
+                subtext.textContent = 'Tabriklayman! Barcha vazifalar bajarildi! 🎉';
+                subtext.className = 'text-teal-600 mt-3 text-center font-semibold';
+            } else {
+                subtext.textContent = `${completed} / ${total} vazifa bajarildi`;
+                subtext.className = 'text-teal-600 mt-3 text-center font-semibold';
+            }
+        }
+
+        // Show Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-teal-600',
+                error: 'bg-red-500',
+                info: 'bg-blue-500'
+            };
+            
+            toast.className = `toast ${colors[type]} text-white px-6 py-3 rounded-xl shadow-lg font-semibold`;
+            toast.textContent = message;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Get Day Name
+        function getDayName(day) {
+            const names = {
+                dushanba: 'Dushanba',
+                seshanba: 'Seshanba',
+                chorshanba: 'Chorshanba',
+                payshanba: 'Payshanba',
+                juma: 'Juma',
+                shanba: 'Shanba',
+                yakshanba: 'Yakshanba'
+            };
+            return names[day] || day;
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
